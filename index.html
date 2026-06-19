@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>雷速 · 站点介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f2f6fa;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #1d2c3a;
+            line-height: 1.6;
+            padding: 20px 16px 40px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .page {
+            max-width: 780px;
+            width: 100%;
+        }
+
+        /* 蓝绿色点缀 — 柔和卡片网格 */
+        .grid-card {
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 4px 12px rgba(0, 40, 50, 0.04), 0 1px 2px rgba(0, 30, 40, 0.03);
+            padding: 28px 24px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(50, 140, 140, 0.08);
+            transition: box-shadow 0.2s ease;
+        }
+        .grid-card:hover {
+            box-shadow: 0 8px 20px rgba(20, 110, 120, 0.06);
+        }
+
+        /* 标题与文本 */
+        .site-title {
+            font-size: 2.2rem;
+            font-weight: 550;
+            letter-spacing: -0.02em;
+            color: #0a2e2f;
+            margin-bottom: 4px;
+        }
+        .site-sub {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: #3d6b6c;
+            margin-top: 4px;
+        }
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 520;
+            color: #0a3b3c;
+            margin-bottom: 12px;
+            border-left: 5px solid #3d9b9b;
+            padding-left: 16px;
+        }
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #145a5a;
+            margin: 24px 0 8px;
+        }
+        p {
+            margin-bottom: 16px;
+            color: #1e3a3b;
+            font-size: 1rem;
+        }
+        .intro-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            color: #3b6b6b;
+            font-size: 0.9rem;
+            border-bottom: 1px dashed #bcd5d5;
+            padding-bottom: 16px;
+            margin-bottom: 18px;
+        }
+
+        /* 引用提示块 */
+        .quote-note {
+            background: #eaf4f2;
+            border-left: 4px solid #3d9b9b;
+            padding: 18px 20px;
+            border-radius: 12px;
+            margin: 24px 0 16px;
+            color: #144a4a;
+            font-size: 0.98rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .quote-note::before {
+            content: "💬";
+            font-size: 1.4rem;
+            line-height: 1.3;
+        }
+
+        /* 场景小卡片（网格） */
+        .scene-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 18px 0 22px;
+        }
+        .scene-item {
+            background: #f8fcfb;
+            border-radius: 18px;
+            padding: 14px 14px 12px;
+            border: 1px solid #d3e7e5;
+            font-size: 0.95rem;
+        }
+        .scene-item strong {
+            display: block;
+            color: #1c6363;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        /* 链接样式 — 蓝绿色 */
+        a {
+            color: #1b7a7a;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.15s, color 0.15s;
+            font-weight: 450;
+        }
+        a:hover {
+            border-bottom: 1px solid #1b7a7a;
+            color: #0f5252;
+        }
+
+        /* 访问句区块 */
+        .visit-block {
+            background: #e6f2f0;
+            border-radius: 30px;
+            padding: 22px 24px;
+            margin: 16px 0 24px;
+            text-align: center;
+            border: 1px solid #b9d6d3;
+        }
+        .visit-block p {
+            margin-bottom: 4px;
+            font-size: 1.04rem;
+        }
+
+        /* 移动端调整 */
+        @media (max-width: 540px) {
+            body { padding: 16px 12px 32px; }
+            .grid-card { padding: 22px 16px; }
+            .site-title { font-size: 1.9rem; }
+            h2 { font-size: 1.35rem; padding-left: 12px; }
+            .scene-grid { grid-template-columns: 1fr; gap: 12px; }
+            .visit-block { padding: 18px 14px; }
+        }
+
+        /* faq 摘要小样式 */
+        .faq-stub {
+            background: #f1f8f7;
+            border-radius: 20px;
+            padding: 18px 20px;
+            border: 1px solid #cce0dd;
+            margin-top: 6px;
+        }
+        .faq-stub details {
+            margin-bottom: 10px;
+        }
+        .faq-stub summary {
+            cursor: pointer;
+            font-weight: 500;
+            color: #1a5858;
+            padding: 6px 0;
+        }
+        .faq-stub summary:hover {
+            color: #0b3d3d;
+        }
+        .faq-stub .answer {
+            padding: 8px 0 4px 12px;
+            color: #2d4f4f;
+            border-left: 2px solid #9ac4c0;
+        }
+
+        hr {
+            margin: 20px 0 14px;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #bcd5d2, transparent);
+        }
+        .footer-note {
+            color: #4d6f6e;
+            font-size: 0.85rem;
+            text-align: center;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 标题区 / hero 简洁 -->
+    <div class="grid-card">
+        <h1 class="site-title">雷速 <span class="site-sub">一份站点介绍 · 与可信说明</span></h1>
+    </div>
+
+    <!-- 导语 + 元信息 -->
+    <div class="grid-card">
+        <div class="intro-meta">
+            <span>📅 日常更新 · 稳定为主</span>
+            <span>📍 面向资讯与工具</span>
+            <span>⚙️ 持续优化中</span>
+        </div>
+        <p>这里想和你聊一聊 <strong>雷速</strong> 到底是什么、能帮你做什么，以及我们为什么觉得它值得你花几分钟了解。不夸张地说，这是一个让人安心的站点——没有夸大的口号，只有实实在在的内容和清晰的结构。</p>
+        <p>无论你是第一次听说，还是已经有所耳闻，下面这几段文字应该能给你一个相对完整的印象。</p>
+    </div>
+
+    <!-- 多段正文：站点介绍 + 可信说明 -->
+    <div class="grid-card">
+        <h2>从站点介绍说起</h2>
+        <p><strong>雷速</strong> 并不是一个追求“大而全”的门户，它更像是一个经过筛选的信息集合地。内容覆盖日常资讯、实用工具索引以及一些轻量的社区讨论。所有内容都经过人工整理或可靠源比对，不会为了流量而堆砌低质信息。</p>
+        <p>站点的定位偏生活化，但同时保留了正式、干净的页面质感。没有弹窗骚扰，没有诱导分享的陷阱。你在这里看到的每一条信息，都带着“有用”或“可信”的底色。</p>
+
+        <h3>可信说明 —— 我们是这样做的</h3>
+        <p>第一，所有引用的数据、链接或第三方内容，都会标注来源或说明依据。第二，站点本身不参与任何虚假流量、竞价排名或误导性跳转。第三，页面文案和排版都以“清晰传达”为首要目标，不故弄玄虚。</p>
+        <p>或许你会好奇：为什么特别强调“可信”？因为在信息过载的时代，一个不添乱、不骗点击的网站，本身就是一种稀缺。而 <a href="https://index-main-leisu.com">雷速</a> 想做的，正是成为你浏览器里那个“不用多想，直接打开”的标签页。</p>
+
+        <!-- 引用提示 -->
+        <div class="quote-note">
+            <div><strong>引用提示</strong> —— “好的信息源不是让你更焦虑，而是让你更确定。雷速愿意做那个确定的锚点。” 这不是标语，是我们日常编辑时实际遵守的原则。</div>
+        </div>
+    </div>
+
+    <!-- 特点 + 场景卡片网格 -->
+    <div class="grid-card">
+        <h2>几个特别之处</h2>
+        <p>下面这些点可能帮你更快理解它的风格：</p>
+        <div class="scene-grid">
+            <div class="scene-item">
+                <strong>📋 内容克制</strong>
+                不追求日更几十条，每篇都经过精读与核实。
+            </div>
+            <div class="scene-item">
+                <strong>🧩 工具友好</strong>
+                汇集了一些实用的小工具和检索入口，轻量且无广告。
+            </div>
+            <div class="scene-item">
+                <strong>🤝 社区氛围</strong>
+                评论区有基本礼仪引导，讨论围绕内容本身，不煽动情绪。
+            </div>
+            <div class="scene-item">
+                <strong>🌿 视觉干净</strong>
+                蓝绿主调，白色卡片，不刺眼，适合长时间阅读。
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ 摘要 + 访问句 混合卡片 -->
+    <div class="grid-card">
+        <h2>可能你想问</h2>
+        <div class="faq-stub">
+            <details>
+                <summary>“雷速”这个名字有什么含义？</summary>
+                <div class="answer">没有复杂的隐喻。就是希望信息像雷雨后的空气一样，快速、清新、不带杂质。同时也代表站点对效率的追求。</div>
+            </details>
+            <details>
+                <summary>内容会收费吗？</summary>
+                <div class="answer">目前及可预见的未来，站内所有核心内容均免费开放。部分工具类功能可能会有使用阈值，但不会对普通浏览者设限。</div>
+            </details>
+            <details>
+                <summary>如何判断内容是否可信？</summary>
+                <div class="answer">每篇文章末尾会注明主要参考来源或编辑备注。你也可以通过站内反馈渠道直接与编辑沟通，我们很乐意解释。</div>
+            </details>
+        </div>
+        <hr>
+        <!-- 访问句，自然嵌入链接 -->
+        <div class="visit-block">
+            <p>如果你觉得以上介绍和你内心期待的站点气质吻合，不妨把 <a href="https://index-main-leisu.com">雷速</a> 放进收藏夹，或者现在就随便点开一篇文章感受一下。</p>
+            <p style="font-size:0.9rem; margin-top:8px; color:#2d6363;">没有强求，只有邀请。</p>
+        </div>
+    </div>
+
+    <!-- 最后一段总结性文字，再次提到链接但不重复 -->
+    <div class="grid-card" style="text-align:center; padding:22px 16px;">
+        <p style="margin-bottom:6px;">不论你是为了找一篇靠谱的资讯，还是想偶尔发现一点新工具，</p>
+        <p style="font-size:1.1rem; font-weight:450;">希望 <a href="https://index-main-leisu.com">雷速</a> 能成为你网络生活中那个安静、可靠的角落。</p>
+        <div style="margin-top:18px; color:#3b6b6b; font-size:0.85rem; border-top:1px solid #d4e4e1; padding-top:14px;">
+            © 2025 · 日常运维 · 版本迭代中
+        </div>
+    </div>
+
+    <!-- 页面底部微小提示 -->
+    <div class="footer-note">
+        <span>基于持续更新 · 内容保持审慎</span>
+    </div>
+
+</div>
+</body>
+</html>
